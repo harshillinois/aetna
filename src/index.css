@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* CVS Health brand typeface — single variable font, weight axis 100–900 */
+@font-face {
+  font-family: "CVS Health Sans";
+  src: url("/fonts/CVSHealthSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Force dark-mode variant to resolve against the .dark class on <html> */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Brand palette: minted gold ties to Token Minting */
+  --color-ink: #05070d;
+  --color-bg: #0a0e17;
+  --color-panel: #10151f;
+  --color-panel-2: #141b28;
+  --color-line: #202a3c;
+  --color-muted: #8493ab;
+  --color-fg: #e8edf6;
+  --color-gold: #f0b429;
+  --color-gold-soft: #f7cf6b;
+  --color-teal: #2dd4bf;
+  --color-teal-soft: #5eead4;
+  --color-violet: #8b7cf6;
+
+  /* shadcn-compatible tokens consumed by Magic UI components
+     (MagicCard reads --color-background / --color-border / bg-background) */
+  --color-background: #0a0e17;
+  --color-foreground: #e8edf6;
+  --color-card: #10151f;
+  --color-border: #202a3c;
+  --color-primary: #f0b429;
+  --color-muted-foreground: #8493ab;
+
+  --font-sans: "CVS Health Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+
+  /* Magic UI animations */
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-meteor: meteor 5s linear infinite;
+  --animate-gradient: gradient 8s linear infinite;
+  --animate-aurora: aurora 60s linear infinite;
+  --animate-shine: shine var(--duration) infinite linear;
+  --animate-shiny-text: shiny-text 8s infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+  @keyframes shimmer-slide {
+    to { transform: translate(calc(100cqw - 100%), 0); }
+  }
+  @keyframes spin-around {
+    0% { transform: translateZ(0) rotate(0); }
+    15%, 35% { transform: translateZ(0) rotate(90deg); }
+    65%, 85% { transform: translateZ(0) rotate(270deg); }
+    100% { transform: translateZ(0) rotate(360deg); }
+  }
+  @keyframes meteor {
+    0% { transform: rotate(var(--angle)) translateX(0); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: rotate(var(--angle)) translateX(-500px); opacity: 0; }
+  }
+  @keyframes gradient {
+    to { background-position: var(--bg-size, 300%) 0; }
+  }
+  @keyframes aurora {
+    0% { background-position: 0% 50%; transform: rotate(-5deg) scale(0.9); }
+    25% { background-position: 50% 100%; transform: rotate(5deg) scale(1.1); }
+    50% { background-position: 100% 50%; transform: rotate(-3deg) scale(0.95); }
+    75% { background-position: 50% 0%; transform: rotate(3deg) scale(1.05); }
+    100% { background-position: 0% 50%; transform: rotate(-5deg) scale(0.9); }
+  }
+  @keyframes shine {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    to { background-position: 0% 0%; }
+  }
+  @keyframes shiny-text {
+    0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+    30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+  }
+}
+
+/* Raw shadcn variables (ShinyButton uses var(--primary) directly in masks) */
+:root {
+  --primary: #f0b429;
+  --background: #0a0e17;
+  --foreground: #e8edf6;
+  --border: #202a3c;
+  --card: #10151f;
+  --muted-foreground: #8493ab;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in oklab, var(--color-gold) 35%, transparent); }
+
+/* thin custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: #263244; border-radius: 8px; border: 2px solid var(--color-ink); }
+::-webkit-scrollbar-thumb:hover { background: #34435c; }
